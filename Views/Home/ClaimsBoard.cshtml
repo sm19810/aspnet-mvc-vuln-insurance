@@ -1,0 +1,25 @@
+@using InsuranceVuln.Models
+@{
+    Layout = "_Layout";
+    var claims = ViewBag.Claims as List<Claim> ?? new List<Claim>();
+}
+<h1>Claims Board</h1>
+
+<form method="post" action="/Home/SubmitClaim">
+    <input type="number" name="policyId" placeholder="Policy Id" />
+    <input type="text" name="description" placeholder="Description" />
+    <button type="submit">Submit Claim</button>
+</form>
+
+<ul>
+@foreach (var c in claims)
+{
+    <li>
+        Policy #@c.PolicyId —
+        @* VULN (CWE-79): @Html.Raw bypasses Razor's default HTML encoding,
+           rendering stored, unsanitized user input verbatim as HTML/script. *@
+        @Html.Raw(c.Description)
+        [@c.Status]
+    </li>
+}
+</ul>

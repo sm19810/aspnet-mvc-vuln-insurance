@@ -1,0 +1,11 @@
+version: "3.9"
+
+services:
+  insurancevuln:
+    build: .
+    ports:
+      - "8082:8082"
+    volumes:
+      - ./data:/app/data
+      - ./uploads:/app/uploads
+      - ./appsettings.Example.json:/app/appsettings.json
